@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yummy KH - Login</title>
+  <link rel="stylesheet" href="../../CSS/common.css">
+  <link rel="stylesheet" href="../../CSS/Loginpage.css">
+</head>
+<body>
+
+<!-- IMPORTANT: Shared navigation links and account/cart status remain visible across the login flow. -->
+<nav class="navbar">
+  <a href="Mainpage.html" class="logo">Yummy <span>KH</span></a>
+  <div class="nav-links">
+    <a href="Mainpage.html">Home</a>
+    <a href="Mainpage.html#popular">Menu</a>
+    <a href="Mainpage.html#offers">Offers</a>
+  </div>
+  <div class="nav-icons">
+    <a class="favorite-link" href="Favoritepage.html" aria-label="View favorite dishes">♡<span class="badge favorite-badge" id="favorite-count" hidden>0</span></a>
+    <a href="Cartpage.html" class="cart-link" aria-label="View cart">🛒<span class="badge">0</span></a>
+    <a class="avatar" href="Profilepage.html" aria-label="View profile" title="Profile">👤</a>
+  </div>
+</nav>
+
+<!-- IMPORTANT: This page contains login and registration modes, plus optional provider sign-in. -->
+<div class="login-page">
+  <section class="login-art">
+    <div class="art-content">
+      <p class="art-kicker"><span></span> GOOD FOOD, GREAT MOOD</p>
+      <h1>Make room<br>for something<br><span>delicious.</span></h1>
+      <p class="art-description">Explore flavors from Khmer, Japan, China, and Korea — all made fresh for you.</p>
+    </div>
+    <p class="art-footer">A little joy, delivered to your door.</p>
+  </section>
+
+  <main class="auth-panel">
+    <a class="back-home" href="Mainpage.html">← Back to Yummy KH</a>
+    <section class="login-box">
+      <p class="auth-kicker">YOUR TABLE IS WAITING</p>
+      <h2 id="auth-title">Welcome back</h2>
+      <p class="auth-subtitle" id="auth-subtitle">Use your Yummy KH password, or sign in with Google.</p>
+
+      <div class="tabs" role="tablist" aria-label="Account access">
+        <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="login">Log in</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="register">Create account</button>
+      </div>
+
+      <form id="auth-form" novalidate>
+        <div class="name-field" id="name-field" hidden>
+          <label class="auth-label" for="name">Your name</label>
+          <div class="field">
+            <span aria-hidden="true">♙</span>
+            <input type="text" id="name" name="name" placeholder="How should we call you?" minlength="2" maxlength="100" autocomplete="name">
+          </div>
+        </div>
+
+        <label class="auth-label" for="email">Yummy KH account email</label>
+        <div class="field">
+          <span aria-hidden="true">✉</span>
+          <input type="email" id="email" name="email" placeholder="you@example.com" maxlength="320" autocomplete="email" required>
+        </div>
+
+        <label class="auth-label" id="password-label" for="password">Yummy KH password</label>
+        <div class="field">
+          <span aria-hidden="true">⌑</span>
+          <input type="password" id="password" name="password" placeholder="Your Yummy KH password" autocomplete="current-password" required minlength="8" maxlength="128">
+          <button type="button" class="eye" id="toggle-pass" aria-label="Show password" aria-pressed="false">◉</button>
+        </div>
+        <p class="credential-hint">For Gmail, use Google sign-in below. Never enter your Google password here.</p>
+
+        <p class="error" id="error" role="alert" aria-live="polite"></p>
+        <button type="submit" class="btn btn-block" id="submit-btn">Log in</button>
+      </form>
+
+      <div class="social-divider"><span>or continue with</span></div>
+      <div class="social-providers" aria-label="Other sign-in providers">
+        <div id="google-button-container">
+          <button class="provider-button google-fallback" type="button" disabled aria-label="Google sign-in not configured" title="Google sign-in needs OAuth setup">G</button>
+        </div>
+        <button class="provider-button facebook-provider" type="button" disabled aria-label="Facebook sign-in not configured" title="Facebook sign-in is not configured">f</button>
+        <button class="provider-button github-provider" type="button" disabled aria-label="GitHub sign-in not configured" title="GitHub sign-in is not configured">GH</button>
+      </div>
+      <p class="provider-hint" id="provider-hint">Email and password are for a Yummy KH account. Use Google to verify a Gmail account.</p>
+      <p class="auth-note"><span aria-hidden="true">✦</span> Google verifies your account securely; Yummy KH never receives your Google password.</p>
+    </section>
+  </main>
+</div>
+
+<script src="../../javascript/main.js"></script>
+<script src="../../javascript/login.js"></script>
+<!-- IMPORTANT: Authentication logic controls mode switching, validation, sessions, and redirects. -->
+
+</body>
+</html>
