@@ -38,6 +38,7 @@ function getDishReviews(dishId) {
   );
 }
 
+
 function renderNutrition(panel, dish) {
   const nutrition = NUTRITION_BY_DISH[dish.id];
   if (!nutrition) {
@@ -243,5 +244,4 @@ function renderDishDetails() {
   if (notFound) notFound.hidden = true;
   updateFavoriteUI();
 }
-
 document.addEventListener("DOMContentLoaded", renderDishDetails);

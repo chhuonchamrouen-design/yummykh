@@ -1,5 +1,4 @@
 let profileEditorUser = null;
-
 function initializeProfileEditor(user) {
   profileEditorUser = user;
   const button = document.getElementById("edit-profile-button");
@@ -10,11 +9,9 @@ function initializeProfileEditor(user) {
   const message = document.getElementById("profile-edit-message");
   const error = document.getElementById("profile-edit-error");
   if (!button || !form || !nameInput || !cancelButton || !saveButton) return;
-
   nameInput.value = user.name || "";
   if (form.dataset.initialized) return;
   form.dataset.initialized = "true";
-
   button.addEventListener("click", () => {
     nameInput.value = profileEditorUser.name || "";
     message.textContent = "";

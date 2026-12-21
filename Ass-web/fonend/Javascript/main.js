@@ -3,10 +3,8 @@ const FAVORITES_KEY = "tastehub_favorites";
 const SELECTED_DISH_KEY = "tastehub_selected_dish";
 const AUTH_SESSION_KEY = "tastehub_auth_session";
 const AUTH_ACCOUNTS_KEY = "tastehub_auth_accounts";
-
 const DISCOUNTED_DISH_IDS = new Set(["ramen", "sushi"]);
 const DISCOUNT_PERCENT = 28;
-
 function readJsonStorage(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
@@ -16,17 +14,16 @@ function readJsonStorage(key, fallback) {
     return fallback;
   }
 }
-
 function writeJsonStorage(key, value) {
   localStorage.setItem(key, JSON.stringify(value));
 }
-
+//data A-Z
 function normalizeProductName(name) {
   return typeof name === "string"
     ? name.trim().replace(/\s+/g, " ").toLocaleLowerCase()
     : "";
 }
-
+//មុខងារនេះប្រើសម្រាប់បញ្ចូលម្ហូបដែលមាន ID ដូចគ្នា ឬឈ្មោះដូចគ្នា។
 function mergeCartItems(items) {
   const mergedItems = [];
   items.forEach(item => {
@@ -47,7 +44,7 @@ function mergeCartItems(items) {
   });
   return mergedItems;
 }
-
+//cart icon
 function getCart() {
   const cart = readJsonStorage(CART_KEY, []);
   return Array.isArray(cart) ? mergeCartItems(cart) : [];
@@ -66,7 +63,6 @@ function addToCart(item, qty = 1) {
   else cart.push({ ...item, qty: safeQty });
   saveCart(cart);
 }
-
 function updateQty(id, delta) {
   const cart = getCart().map(item =>
     item.id === id
@@ -75,13 +71,14 @@ function updateQty(id, delta) {
   );
   saveCart(cart);
 }
-
+//removecart 
 function removeFromCart(id) {
   saveCart(getCart().filter(item => item.id !== id));
 }
 
 function getTotals() {
   const cart = getCart();
+  //reduce use for sum al item that have in array 
   const subtotal = cart.reduce((sum, item) =>
     sum + Number(item.price || 0) * Number(item.qty || 0), 0
   );

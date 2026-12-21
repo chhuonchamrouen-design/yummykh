@@ -27,6 +27,8 @@ async function loadGoogleIdentity() {
   });
 }
 
+
+//Note point 
 async function handleGoogleCredential(response) {
   if (!response?.credential) {
     showLoginError("Google did not return a sign-in credential.");
@@ -39,6 +41,8 @@ async function handleGoogleCredential(response) {
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({ credential: response.credential })
     });
+
+    //
     const data = await result.json().catch(() => ({}));
     if (!result.ok) throw new Error(data.error || "Google sign-in could not be verified.");
     if (data.user) window.TasteHubAuth.setSessionLocal(data.user);
@@ -66,13 +70,13 @@ function renderGoogleButton() {
 function showLoginError(message) {
   if (loginError) loginError.textContent = message || "";
 }
-
+//login success
 function getReturnPage() {
   const protectedPages = ["Checkoutpage.html", "Paymentpage.html", "Orderpage.html", "Profilepage.html"];
   const requested = new URLSearchParams(window.location.search).get("next");
   return protectedPages.includes(requested) ? requested : "Mainpage.html";
 }
-
+//store user that login success
 function setLoginMode(mode) {
   loginMode = mode === "register" ? "register" : "login";
   const registering = loginMode === "register";
@@ -143,6 +147,8 @@ loginForm?.addEventListener("submit", async event => {
     loginSubmit.disabled = true;
     loginSubmit.textContent = registering ? "Creating account..." : "Signing in...";
   }
+
+  //send login to backend 
   try {
     const response = await fetch(`${window.TasteHubAuth.apiBase}/api/auth/${registering ? "register" : "login"}`, {
       method: "POST",
@@ -150,6 +156,7 @@ loginForm?.addEventListener("submit", async event => {
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(registering ? { name, email, password } : { email, password })
     });
+    //handle backend response
     const result = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(result.error || "Email or password could not be verified.");
     if (result.user) window.TasteHubAuth.setSessionLocal(result.user);

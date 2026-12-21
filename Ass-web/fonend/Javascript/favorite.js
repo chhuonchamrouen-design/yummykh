@@ -2,7 +2,6 @@ function renderFavorites() {
   const list = document.getElementById("favorite-items");
   const empty = document.getElementById("favorites-empty");
   if (!list) return;
-
   const favorites = getFavorites();
   list.replaceChildren();
   if (empty) empty.hidden = favorites.length > 0;
@@ -25,7 +24,7 @@ function renderFavorites() {
     favoriteButton.setAttribute("aria-pressed", "true");
     favoriteButton.setAttribute("aria-label", `Remove ${dish.name} from favorites`);
     card.append(favoriteButton);
-
+    //go to detail HMTL
     const detailUrl = `Detailpape.html?id=${encodeURIComponent(dish.id)}`;
     const imageLink = document.createElement("a");
     imageLink.href = detailUrl;
@@ -38,6 +37,7 @@ function renderFavorites() {
 
     const title = document.createElement("h3");
     const titleLink = document.createElement("a");
+    //go to detailink
     titleLink.href = detailUrl;
     titleLink.dataset.openDish = "";
     titleLink.textContent = dish.name;
@@ -69,9 +69,7 @@ function renderFavorites() {
     card.append(bottom);
     list.append(card);
   });
-
   updateFavoriteUI();
   updateDishPriceDisplays();
 }
-
 document.addEventListener("DOMContentLoaded", renderFavorites);

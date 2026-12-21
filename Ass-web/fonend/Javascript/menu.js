@@ -28,7 +28,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     if (noResults) noResults.hidden = visibleCount !== 0;
   }
-
   categoryButtons.forEach(button => {
     button.addEventListener("click", () => {
       categoryButtons.forEach(item => item.classList.remove("active"));
@@ -42,13 +41,13 @@ document.addEventListener("DOMContentLoaded", () => {
   updateFavoriteUI();
 });
 
+//discount 
 document.addEventListener("DOMContentLoaded", () => {
   const carousel = document.getElementById("promo-carousel");
   if (!carousel) return;
   const slides = [...carousel.querySelectorAll(".promo-slide")];
   const dots = [...carousel.querySelectorAll(".promo-dot")];
   if (slides.length < 2 || dots.length !== slides.length) return;
-
   let activeIndex = 0;
   let timer;
   function showSlide(index) {
@@ -86,6 +85,10 @@ document.addEventListener("DOMContentLoaded", () => {
   startSlideshow();
 });
 
+
+
+
+//
 const foodWheel = document.querySelector("#food-wheel");
 if (foodWheel) {
   const dishes = [
@@ -115,6 +118,9 @@ if (foodWheel) {
     }
     if (dishName) dishName.textContent = name;
     if (hero) hero.style.setProperty("--dish-color", color);
+
+
+    
     foodWheel.style.setProperty("--wheel-turn", String(-activeIndex * 60) + "deg");
     foodWheel.querySelectorAll("button").forEach((button, index) =>
       button.setAttribute("aria-pressed", String(index === activeIndex))
